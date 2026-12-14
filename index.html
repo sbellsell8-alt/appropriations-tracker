@@ -365,6 +365,33 @@
   .data-links a { color: var(--ink); }
   .data-links .lbl { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); display: block; margin-bottom: 6px; }
 
+  /* ---------- POWER SHIFT ---------- */
+  .cv-leaders { display: flex; flex-wrap: wrap; gap: 20px; margin: 2px 0 22px; }
+  .cv-leaders .lead { font-size: 15px; }
+  .cv-leaders .role { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); display: block; margin-bottom: 2px; }
+  .cv-leaders b { font-weight: 600; }
+  .dep-chip.flipD { border-left: 3px solid #2d4a7b; }
+  .dep-chip.flipR { border-left: 3px solid #a3302d; }
+  .flip-arrow { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); }
+
+  /* before/after flip bars */
+  .flip-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin: 4px 0 24px; }
+  .flipbar-block { border: 1px solid var(--rule); background: var(--paper); padding: 15px 16px; }
+  .flipbar-chamber { font-family: var(--display); font-size: 19px; margin-bottom: 12px; }
+  .flipbar-row { display: grid; grid-template-columns: 46px 1fr; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .flipbar-when { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-faint); text-align: right; line-height: 1.1; }
+  .flipbar { display: flex; height: 28px; border-radius: 2px; overflow: hidden; }
+  .flipbar .seg { display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px; color: #fff; font-weight: 600; min-width: 24px; }
+  .flipbar .segD { background: #2d4a7b; }
+  .flipbar .segR { background: #a3302d; }
+  .flipbar-foot { font-size: 12.5px; color: var(--ink-soft); font-style: italic; margin-top: 10px; line-height: 1.4; }
+  .flipbar-foot b { font-style: normal; font-weight: 600; color: var(--ink); }
+  .dep-date { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); white-space: nowrap; }
+  .fine-print { font-size: 11px; color: var(--ink-faint); line-height: 1.5; margin-top: 16px; padding-top: 10px; border-top: 0.5px solid var(--rule); }
+  .fine-print .fp-lbl { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 5px; }
+  .fine-print ul { margin: 0; padding-left: 16px; }
+  .fine-print li { margin-bottom: 3px; }
+
   /* ---------- SCENARIO TRACKER ---------- */
   .scenario-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin: 44px 0 8px; flex-wrap: wrap; gap: 8px; }
   .scenario-head h2 { font-family: var(--display); font-weight: 400; font-size: 24px; }
@@ -400,7 +427,7 @@
 
   <!-- MASTHEAD -->
   <header class="masthead">
-    <div class="eyebrow">Vol. I · No. 3 · An Independent Tracker</div>
+    <div class="eyebrow">Vol. I · No. 4 · An Independent Tracker</div>
     <h1>The Appropriations Ledger</h1>
     <div class="subtitle">A live status report on the twelve annual U.S. appropriations bills</div>
     <div class="masthead-meta">
@@ -421,7 +448,7 @@
     </button>
     <button id="btn-congress" onclick="setTab('congress')">
       <span class="yr-title">Congress in Flux</span>
-      <span class="yr-label">Who's leaving · what they earn</span>
+      <span class="yr-label">The power shift · who's leaving</span>
     </button>
   </div>
 
@@ -430,7 +457,7 @@
   <!-- CR BANNER -->
   <div id="cr-banner" class="cr-banner">
     <span class="cr-tag">Latest</span>
-    <span>On July 21 the House passed a stopgap <b>continuing resolution through Dec. 4, 2026</b> (220–205) — a bridge over the Oct. 1 deadline and past the midterms. The Senate has not yet taken it up.</span>
+    <span>Shutdown averted: the Dec. 11 stopgap expired and the President signed a new CR on <b>Dec. 12 funding the government through March 19, 2027</b>. It also enacted two full-year bills — MilCon-VA and Legislative Branch — and extended key health programs through March 31.</span>
   </div>
 
   <!-- SUMMARY STRIP -->
@@ -459,14 +486,14 @@
   <!-- SCENARIO TRACKER (odds) -->
   <div id="scenario-section">
     <div class="scenario-head">
-      <h2>The Odds at October 1</h2>
+      <h2>The Odds at March 19</h2>
       <div class="asof" id="scenario-asof"></div>
     </div>
-    <div class="scenario-q">What happens to FY27 funding at the <b>October 1, 2026</b> deadline — weeks before the midterms? An analyst's handicap. Drag a slider to test your own.</div>
+    <div class="scenario-q">What happens to the ten unfinished bills when the stopgap expires <b>March 19, 2027</b> — the first funding test of the new divided government? An analyst's handicap. Drag a slider to test your own.</div>
     <div id="scenario-grid"></div>
     <div class="scenario-total" id="scenario-total"></div>
     <div class="scenario-note">
-      Reasoned estimates from historical base rates and current conditions, not a forecasting model. The House has now passed a stopgap CR through Dec. 4 — if the Senate agrees, the Oct. 1 cliff is bridged and the real fight moves to the December lame duck, where shutdown risk tends to climb once the incentive to play nice fades. Since FY1977, Congress has finished all twelve bills on time only four times, last in FY1997.
+      Reasoned estimates from historical base rates and current conditions, not a forecasting model. The board has reset: Democrats control both chambers from Jan. 3 and will inherit ten unfinished bills, facing a Republican White House. New majorities usually buy time with a stopgap before forcing a full-year fight — but recent shutdowns have set records, and both sides emerge from a wave election claiming a mandate.
     </div>
   </div>
 
@@ -505,15 +532,15 @@
         <div class="record-headline">The Power of the Purse</div>
         <div class="record-body">Escalating use of rescissions and deferrals is testing the 1974 Impoundment Control Act — who controls money once Congress appropriates it — like nothing since the law passed.</div>
       </div>
-      <div class="record-card" style="--rec:#b07a16">
-        <div class="record-tag">Structural</div>
-        <div class="record-headline">Razor Majorities</div>
-        <div class="record-body">A House majority of only a handful of seats leaves leadership almost no votes to spare — the July stopgap squeaked through 220–205 — making regular-order appropriations close to impossible.</div>
+      <div class="record-card" style="--rec:#2d4a7b">
+        <div class="record-tag">Wave Election</div>
+        <div class="record-headline">Both Chambers Flip</div>
+        <div class="record-body">In November Democrats flipped the House and the Senate at once — a roughly 9-seat Senate swing, among the largest in decades. Divided government returns Jan. 3. See the "Power Shift" on the next tab.</div>
       </div>
       <div class="record-card" style="--rec:#2f6b41">
         <div class="record-tag">Most in 26+ Years</div>
-        <div class="record-headline">69 Heading Out</div>
-        <div class="record-body">Sixty-nine members aren't seeking re-election — the most since at least 2000 and 32% above 2024, draining dealmaking experience. See the next tab.</div>
+        <div class="record-headline">69 Headed Out</div>
+        <div class="record-body">A record 69 members didn't seek re-election — the most since at least 2000 — and the wave then swept out dozens more incumbents, draining decades of dealmaking experience.</div>
       </div>
     </div>
     <div class="routine-note"><strong style="font-style:normal">Not actually historic:</strong> missing the Oct. 1 deadline (the norm since FY1997), funding by continuing resolution, packaging bills into omnibuses, and shutdowns themselves (1980, 1995–96, 2013, 2018–19). The dysfunction is the baseline — only the intensity is new.</div>
@@ -525,7 +552,7 @@
       <h2>A Shutdown &amp; You</h2>
       <div class="asof">What actually stops for the public</div>
     </div>
-    <div class="historic-intro">Skip the politics — here's the direct, everyday impact if funding lapses and the government shuts down. Find yourself below.</div>
+    <div class="historic-intro">Skip the politics — here's the direct, everyday impact if funding lapses at the next cliff (March 19, 2027) and the government shuts down. Find yourself below.</div>
     <div class="impact-grid">
       <div class="impact-card" style="--imp:#b3261e">
         <div class="impact-who">If you fly</div>
@@ -560,13 +587,110 @@
   <!-- CONGRESS IN FLUX -->
   <div id="congress-view" style="display:none">
 
+    <!-- POWER SHIFT -->
+    <div class="cv-section">
+      <div class="cv-head"><h2>The Power Shift</h2><div class="sub">120th Congress · sworn in Jan 3, 2027 · as of Dec 14, 2026</div></div>
+      <div class="cv-intro">The big one: in November, Democrats flipped <b>both chambers at once</b> — recapturing the House and the Senate and ending unified Republican control of Congress. Why it matters here: the new majorities inherit the ten unfinished FY27 bills and will write their own versions, now negotiating with a Republican White House. Divided government, starting Jan. 3.</div>
+      <div class="dep-stats">
+        <div class="dep-cell"><div class="n">56–44</div><div class="l">New Senate · D–R</div></div>
+        <div class="dep-cell"><div class="n">≈259–176</div><div class="l">New House · D–R</div></div>
+        <div class="dep-cell"><div class="n">9</div><div class="l">Senate Seats Flipped</div></div>
+        <div class="dep-cell"><div class="n">~46</div><div class="l">House Net D Gain</div></div>
+      </div>
+      <div class="cv-leaders">
+        <div class="lead"><span class="role">Incoming Speaker</span><b>Hakeem Jeffries</b> <span class="ps-D">D-NY</span></div>
+        <div class="lead"><span class="role">Senate Majority Leader</span><b>Chuck Schumer</b> <span class="ps-D">D-NY</span></div>
+        <div class="lead"><span class="role">President</span><b>Republican</b> <span class="ps-R">— divided gov't</span></div>
+      </div>
+
+      <div class="flip-compare">
+        <div class="flipbar-block">
+          <div class="flipbar-chamber">Senate</div>
+          <div class="flipbar-row">
+            <div class="flipbar-when">119th<br>before</div>
+            <div class="flipbar"><div class="seg segR" style="width:53%">53 R</div><div class="seg segD" style="width:47%">47 D</div></div>
+          </div>
+          <div class="flipbar-row">
+            <div class="flipbar-when">120th<br>after</div>
+            <div class="flipbar"><div class="seg segR" style="width:44%">44 R</div><div class="seg segD" style="width:56%">56 D</div></div>
+          </div>
+          <div class="flipbar-foot">Control flips to <b>Democrats</b> — a net <b>+9</b> seats, among the largest Senate swings in decades.</div>
+        </div>
+        <div class="flipbar-block">
+          <div class="flipbar-chamber">House</div>
+          <div class="flipbar-row">
+            <div class="flipbar-when">119th<br>before</div>
+            <div class="flipbar"><div class="seg segR" style="width:50.6%">220 R</div><div class="seg segD" style="width:49.4%">215 D</div></div>
+          </div>
+          <div class="flipbar-row">
+            <div class="flipbar-when">120th<br>after</div>
+            <div class="flipbar"><div class="seg segR" style="width:40.5%">176 R</div><div class="seg segD" style="width:59.5%">259 D</div></div>
+          </div>
+          <div class="flipbar-foot">Control flips to <b>Democrats</b> — 49 districts flipped blue, 3 red, a net <b>~+46</b>. Figures provisional.</div>
+        </div>
+      </div>
+
+      <div class="dep-group">
+        <h4>Senate Seats Flipped <span style="text-transform:none;font-weight:400;color:var(--ink-faint)">R → D · 9</span></h4>
+        <div class="dep-names">
+          <span class="dep-chip flipD"><b>North Carolina</b> <span class="flip-arrow">R→D</span></span>
+          <span class="dep-chip flipD"><b>South Carolina</b> <span class="flip-arrow">R→D</span></span>
+          <span class="dep-chip flipD"><b>Texas</b> <span class="flip-arrow">R→D</span></span>
+          <span class="dep-chip flipD"><b>Ohio</b> <span class="flip-arrow">R→D</span></span>
+          <span class="dep-chip flipD"><b>Kansas</b> <span class="flip-arrow">R→D</span></span>
+          <span class="dep-chip flipD"><b>Iowa</b> <span class="flip-arrow">R→D</span></span>
+          <span class="dep-chip flipD"><b>Maine</b> <span class="flip-arrow">R→D</span></span>
+          <span class="dep-chip flipD"><b>Mississippi</b> <span class="flip-arrow">R→D</span></span>
+          <span class="dep-chip flipD"><b>Alaska</b> <span class="flip-arrow">R→D</span></span>
+        </div>
+      </div>
+      <div class="dep-group">
+        <h4>Notable House Flips <span style="text-transform:none;font-weight:400;color:var(--ink-faint)">R → D · 49 total</span></h4>
+        <div class="dep-names">
+          <span class="dep-chip flipD"><b>Scott Perry</b> <span class="meta">PA-10</span></span>
+          <span class="dep-chip flipD"><b>Derrick Van Orden</b> <span class="meta">WI-3</span></span>
+          <span class="dep-chip flipD"><b>Jen Kiggans</b> <span class="meta">VA-2</span></span>
+          <span class="dep-chip flipD"><b>Mike Lawler</b> <span class="meta">NY-17</span></span>
+          <span class="dep-chip flipD"><b>David Valadao</b> <span class="meta">CA-22</span></span>
+          <span class="dep-chip flipD"><b>Lauren Boebert</b> <span class="meta">CO-4</span></span>
+          <span class="dep-chip flipD"><b>Victoria Spartz</b> <span class="meta">IN-5</span></span>
+          <span class="dep-chip flipD"><b>Mike Turner</b> <span class="meta">OH-10</span></span>
+          <span class="dep-chip flipD"><b>Virginia Foxx</b> <span class="meta">NC-5</span></span>
+          <span class="dep-chip flipD"><b>Brian Fitzpatrick</b> <span class="meta">PA-1</span></span>
+          <span class="dep-chip flipD"><b>Jeff Van Drew</b> <span class="meta">NJ-2</span></span>
+          <span class="dep-chip flipD"><b>Ann Wagner</b> <span class="meta">MO-2</span></span>
+          <span class="dep-chip"><span class="meta">+ 37 more</span></span>
+        </div>
+      </div>
+      <div class="dep-group">
+        <h4>Flipped the Other Way <span style="text-transform:none;font-weight:400;color:var(--ink-faint)">D → R · 3</span></h4>
+        <div class="dep-names">
+          <span class="dep-chip flipR"><b>Maine 2nd</b> <span class="meta">Paul LePage won open seat</span></span>
+          <span class="dep-chip flipR"><b>Texas 32nd</b> <span class="meta">redrawn seat</span></span>
+          <span class="dep-chip flipR"><b>Louisiana</b> <span class="meta">Dec. runoff</span></span>
+        </div>
+      </div>
+      <div class="cv-note">Net: Democrats flipped 49 House districts and lost 3, a gain of about 46, plus 9 Senate seats. The practical effect for this tracker: the FY27 bills still "on the CR" belong to the old majority and will be rebuilt by the new one before March 19.</div>
+      <div class="fine-print">
+        <span class="fp-lbl">Assumptions &amp; caveats · as of Dec 14, 2026</span>
+        <ul>
+          <li>Seat counts are <b>provisional</b> — AP/press tallies as of mid-December; a few House races were still settling (Louisiana's December runoffs).</li>
+          <li>Senate 56 D counts the two independents who caucus with Democrats; House figures (≈259 D / 176 R) round pending final certification.</li>
+          <li>Departure dates are when each member <b>announced</b>; one (Steve Cohen) is month-only where no exact date was sourced, and a few members later shifted plans.</li>
+          <li>Tony Gonzales (TX-23) also resigned early, in April 2026. A separate 15 members left office early via resignation or death in 2025–26 and aren't in the roster count.</li>
+          <li>These are <b>decided</b> departures effective Jan 3, 2027 — not upcoming races. The next regular federal elections are November 2028.</li>
+          <li>Sources: AP, CBS News, Ballotpedia, Newsweek, and Wikipedia's 2026 election pages.</li>
+        </ul>
+      </div>
+    </div>
+
     <!-- DEPARTURES -->
     <div class="cv-section">
-      <div class="cv-head"><h2>The Departure Lounge</h2><div class="sub">119th Congress · not returning</div></div>
-      <div class="cv-intro">A record class is heading for the exits — the most in at least 26 years, and 32% more than in 2024. These members aren't running in November 2026, but most serve out their terms until January 2027, which means many will help write (or block) the very FY27 bills this tracker follows, on their way out the door. Counts are from Ballotpedia; with 49 of 50 filing deadlines passed, they're effectively final.</div>
+      <div class="cv-head"><h2>The Departure Lounge</h2><div class="sub">119th Congress · did not return</div></div>
+      <div class="cv-intro">Every member below <b>announced they would not seek re-election</b> — these are settled departures, effective when the 120th Congress is sworn in <b>Jan. 3, 2027</b>, not upcoming races. Each date is when they announced. (The November election then defeated dozens more incumbents — see the Power Shift above.) Sorted most-recent announcement first.</div>
       <div class="dep-stats">
-        <div class="dep-cell"><div class="n">69</div><div class="l">Not Seeking Re-election</div></div>
-        <div class="dep-cell"><div class="n">58</div><div class="l">House</div></div>
+        <div class="dep-cell"><div class="n">70</div><div class="l">Not Seeking Re-election</div></div>
+        <div class="dep-cell"><div class="n">59</div><div class="l">House</div></div>
         <div class="dep-cell"><div class="n">11</div><div class="l">Senate</div></div>
         <div class="dep-cell"><div class="n">15</div><div class="l">Also Left Early</div></div>
       </div>
@@ -574,103 +698,104 @@
       <div class="dep-group">
         <h4>Senate — Retiring From Office <span style="text-transform:none;font-weight:400;color:var(--ink-faint)">(10)</span></h4>
         <div class="dep-names">
-          <span class="dep-chip"><b>Mitch McConnell</b> <span class="ps-R">R-KY</span></span>
-          <span class="dep-chip"><b>Dick Durbin</b> <span class="ps-D">D-IL</span></span>
-          <span class="dep-chip"><b>Joni Ernst</b> <span class="ps-R">R-IA</span></span>
-          <span class="dep-chip"><b>Thom Tillis</b> <span class="ps-R">R-NC</span></span>
-          <span class="dep-chip"><b>Jeanne Shaheen</b> <span class="ps-D">D-NH</span></span>
-          <span class="dep-chip"><b>Tina Smith</b> <span class="ps-D">D-MN</span></span>
-          <span class="dep-chip"><b>Gary Peters</b> <span class="ps-D">D-MI</span></span>
-          <span class="dep-chip"><b>Cynthia Lummis</b> <span class="ps-R">R-WY</span></span>
-          <span class="dep-chip"><b>Steve Daines</b> <span class="ps-R">R-MT</span></span>
-          <span class="dep-chip"><b>Alan Armstrong</b> <span class="ps-R">R-OK</span></span>
+          <span class="dep-chip"><b>Steve Daines</b> <span class="ps-R">R-MT</span> <span class="dep-date">Mar 4, 2026</span></span>
+          <span class="dep-chip"><b>Cynthia Lummis</b> <span class="ps-R">R-WY</span> <span class="dep-date">Dec 19, 2025</span></span>
+          <span class="dep-chip"><b>Joni Ernst</b> <span class="ps-R">R-IA</span> <span class="dep-date">Sep 2, 2025</span></span>
+          <span class="dep-chip"><b>Thom Tillis</b> <span class="ps-R">R-NC</span> <span class="dep-date">Jun 29, 2025</span></span>
+          <span class="dep-chip"><b>Dick Durbin</b> <span class="ps-D">D-IL</span> <span class="dep-date">Apr 23, 2025</span></span>
+          <span class="dep-chip"><b>Jeanne Shaheen</b> <span class="ps-D">D-NH</span> <span class="dep-date">Mar 12, 2025</span></span>
+          <span class="dep-chip"><b>Mitch McConnell</b> <span class="ps-R">R-KY</span> <span class="dep-date">Feb 20, 2025</span></span>
+          <span class="dep-chip"><b>Tina Smith</b> <span class="ps-D">D-MN</span> <span class="dep-date">Feb 13, 2025</span></span>
+          <span class="dep-chip"><b>Gary Peters</b> <span class="ps-D">D-MI</span> <span class="dep-date">Jan 28, 2025</span></span>
+          <span class="dep-chip"><b>Alan Armstrong</b> <span class="ps-R">R-OK</span> <span class="dep-date">appt'd Mar 2026</span></span>
         </div>
       </div>
       <div class="dep-group">
         <h4>Senate — Running for Governor <span style="text-transform:none;font-weight:400;color:var(--ink-faint)">(1)</span></h4>
         <div class="dep-names">
-          <span class="dep-chip"><b>Tommy Tuberville</b> <span class="ps-R">R-AL</span></span>
+          <span class="dep-chip"><b>Tommy Tuberville</b> <span class="ps-R">R-AL</span> <span class="dep-date">May 27, 2025</span></span>
         </div>
       </div>
       <div class="dep-group">
-        <h4>House — Retiring From Office <span style="text-transform:none;font-weight:400;color:var(--ink-faint)">(31)</span></h4>
+        <h4>House — Retiring From Office <span style="text-transform:none;font-weight:400;color:var(--ink-faint)">(32)</span></h4>
         <div class="dep-names">
-          <span class="dep-chip"><b>Nancy Pelosi</b> <span class="ps-D">D-CA</span></span>
-          <span class="dep-chip"><b>Steny Hoyer</b> <span class="ps-D">D-MD</span></span>
-          <span class="dep-chip"><b>Jerrold Nadler</b> <span class="ps-D">D-NY</span></span>
-          <span class="dep-chip"><b>Jan Schakowsky</b> <span class="ps-D">D-IL</span></span>
-          <span class="dep-chip"><b>Steve Cohen</b> <span class="ps-D">D-TN</span></span>
-          <span class="dep-chip"><b>Danny K. Davis</b> <span class="ps-D">D-IL</span></span>
-          <span class="dep-chip"><b>Dwight Evans</b> <span class="ps-D">D-PA</span></span>
-          <span class="dep-chip"><b>Julia Brownley</b> <span class="ps-D">D-CA</span></span>
-          <span class="dep-chip"><b>Bonnie Watson Coleman</b> <span class="ps-D">D-NJ</span></span>
-          <span class="dep-chip"><b>Lloyd Doggett</b> <span class="ps-D">D-TX</span></span>
-          <span class="dep-chip"><b>Frederica Wilson</b> <span class="ps-D">D-FL</span></span>
-          <span class="dep-chip"><b>Marc Veasey</b> <span class="ps-D">D-TX</span></span>
-          <span class="dep-chip"><b>Nydia Velázquez</b> <span class="ps-D">D-NY</span></span>
-          <span class="dep-chip"><b>Jesús "Chuy" García</b> <span class="ps-D">D-IL</span></span>
-          <span class="dep-chip"><b>Jared Golden</b> <span class="ps-D">D-ME</span></span>
-          <span class="dep-chip"><b>Vern Buchanan</b> <span class="ps-R">R-FL</span></span>
-          <span class="dep-chip"><b>Darrell Issa</b> <span class="ps-R">R-CA</span></span>
-          <span class="dep-chip"><b>Michael McCaul</b> <span class="ps-R">R-TX</span></span>
-          <span class="dep-chip"><b>Don Bacon</b> <span class="ps-R">R-NE</span></span>
-          <span class="dep-chip"><b>Daniel Webster</b> <span class="ps-R">R-FL</span></span>
-          <span class="dep-chip"><b>Jodey Arrington</b> <span class="ps-R">R-TX</span></span>
-          <span class="dep-chip"><b>Elise Stefanik</b> <span class="ps-R">R-NY</span></span>
-          <span class="dep-chip"><b>Sam Graves</b> <span class="ps-R">R-MO</span></span>
-          <span class="dep-chip"><b>Burgess Owens</b> <span class="ps-R">R-UT</span></span>
-          <span class="dep-chip"><b>Ryan Zinke</b> <span class="ps-R">R-MT</span></span>
-          <span class="dep-chip"><b>Mark Amodei</b> <span class="ps-R">R-NV</span></span>
-          <span class="dep-chip"><b>Barry Loudermilk</b> <span class="ps-R">R-GA</span></span>
-          <span class="dep-chip"><b>Neal Dunn</b> <span class="ps-R">R-FL</span></span>
-          <span class="dep-chip"><b>Dan Newhouse</b> <span class="ps-R">R-WA</span></span>
-          <span class="dep-chip"><b>Troy Nehls</b> <span class="ps-R">R-TX</span></span>
-          <span class="dep-chip"><b>Morgan Luttrell</b> <span class="ps-R">R-TX</span></span>
+          <span class="dep-chip"><b>Frederica Wilson</b> <span class="ps-D">D-FL</span> <span class="dep-date">Jun 8, 2026</span></span>
+          <span class="dep-chip"><b>Daniel Webster</b> <span class="ps-R">R-FL</span> <span class="dep-date">May 5, 2026</span></span>
+          <span class="dep-chip"><b>Steve Cohen</b> <span class="ps-D">D-TN</span> <span class="dep-date">May 2026</span></span>
+          <span class="dep-chip"><b>Sam Graves</b> <span class="ps-R">R-MO</span> <span class="dep-date">Mar 27, 2026</span></span>
+          <span class="dep-chip"><b>Darrell Issa</b> <span class="ps-R">R-CA</span> <span class="dep-date">Mar 6, 2026</span></span>
+          <span class="dep-chip"><b>Tony Gonzales</b> <span class="ps-R">R-TX</span> <span class="dep-date">Mar 5, 2026</span></span>
+          <span class="dep-chip"><b>Burgess Owens</b> <span class="ps-R">R-UT</span> <span class="dep-date">Mar 4, 2026</span></span>
+          <span class="dep-chip"><b>Ryan Zinke</b> <span class="ps-R">R-MT</span> <span class="dep-date">Mar 2, 2026</span></span>
+          <span class="dep-chip"><b>Mark Amodei</b> <span class="ps-R">R-NV</span> <span class="dep-date">Feb 6, 2026</span></span>
+          <span class="dep-chip"><b>Barry Loudermilk</b> <span class="ps-R">R-GA</span> <span class="dep-date">Feb 4, 2026</span></span>
+          <span class="dep-chip"><b>Vern Buchanan</b> <span class="ps-R">R-FL</span> <span class="dep-date">Jan 27, 2026</span></span>
+          <span class="dep-chip"><b>Neal Dunn</b> <span class="ps-R">R-FL</span> <span class="dep-date">Jan 13, 2026</span></span>
+          <span class="dep-chip"><b>Julia Brownley</b> <span class="ps-D">D-CA</span> <span class="dep-date">Jan 8, 2026</span></span>
+          <span class="dep-chip"><b>Steny Hoyer</b> <span class="ps-D">D-MD</span> <span class="dep-date">Jan 7, 2026</span></span>
+          <span class="dep-chip"><b>Elise Stefanik</b> <span class="ps-R">R-NY</span> <span class="dep-date">Dec 19, 2025</span></span>
+          <span class="dep-chip"><b>Dan Newhouse</b> <span class="ps-R">R-WA</span> <span class="dep-date">Dec 17, 2025</span></span>
+          <span class="dep-chip"><b>Marc Veasey</b> <span class="ps-D">D-TX</span> <span class="dep-date">Dec 15, 2025</span></span>
+          <span class="dep-chip"><b>Lloyd Doggett</b> <span class="ps-D">D-TX</span> <span class="dep-date">Dec 5, 2025</span></span>
+          <span class="dep-chip"><b>Troy Nehls</b> <span class="ps-R">R-TX</span> <span class="dep-date">Nov 29, 2025</span></span>
+          <span class="dep-chip"><b>Nydia Velázquez</b> <span class="ps-D">D-NY</span> <span class="dep-date">Nov 20, 2025</span></span>
+          <span class="dep-chip"><b>Jodey Arrington</b> <span class="ps-R">R-TX</span> <span class="dep-date">Nov 11, 2025</span></span>
+          <span class="dep-chip"><b>Bonnie Watson Coleman</b> <span class="ps-D">D-NJ</span> <span class="dep-date">Nov 10, 2025</span></span>
+          <span class="dep-chip"><b>Nancy Pelosi</b> <span class="ps-D">D-CA</span> <span class="dep-date">Nov 6, 2025</span></span>
+          <span class="dep-chip"><b>Jesús "Chuy" García</b> <span class="ps-D">D-IL</span> <span class="dep-date">Nov 5, 2025</span></span>
+          <span class="dep-chip"><b>Jared Golden</b> <span class="ps-D">D-ME</span> <span class="dep-date">Nov 5, 2025</span></span>
+          <span class="dep-chip"><b>Michael McCaul</b> <span class="ps-R">R-TX</span> <span class="dep-date">Sep 14, 2025</span></span>
+          <span class="dep-chip"><b>Morgan Luttrell</b> <span class="ps-R">R-TX</span> <span class="dep-date">Sep 11, 2025</span></span>
+          <span class="dep-chip"><b>Jerrold Nadler</b> <span class="ps-D">D-NY</span> <span class="dep-date">Sep 1, 2025</span></span>
+          <span class="dep-chip"><b>Danny K. Davis</b> <span class="ps-D">D-IL</span> <span class="dep-date">Jul 31, 2025</span></span>
+          <span class="dep-chip"><b>Don Bacon</b> <span class="ps-R">R-NE</span> <span class="dep-date">Jun 30, 2025</span></span>
+          <span class="dep-chip"><b>Dwight Evans</b> <span class="ps-D">D-PA</span> <span class="dep-date">Jun 30, 2025</span></span>
+          <span class="dep-chip"><b>Jan Schakowsky</b> <span class="ps-D">D-IL</span> <span class="dep-date">May 5, 2025</span></span>
         </div>
       </div>
       <div class="dep-group">
         <h4>House — Running for the Senate <span style="text-transform:none;font-weight:400;color:var(--ink-faint)">(16)</span></h4>
         <div class="dep-names">
-          <span class="dep-chip"><b>Jasmine Crockett</b> <span class="ps-D">D-TX</span></span>
-          <span class="dep-chip"><b>Seth Moulton</b> <span class="ps-D">D-MA</span></span>
-          <span class="dep-chip"><b>Raja Krishnamoorthi</b> <span class="ps-D">D-IL</span></span>
-          <span class="dep-chip"><b>Robin Kelly</b> <span class="ps-D">D-IL</span></span>
-          <span class="dep-chip"><b>Angie Craig</b> <span class="ps-D">D-MN</span></span>
-          <span class="dep-chip"><b>Haley Stevens</b> <span class="ps-D">D-MI</span></span>
-          <span class="dep-chip"><b>Chris Pappas</b> <span class="ps-D">D-NH</span></span>
-          <span class="dep-chip"><b>Kevin Hern</b> <span class="ps-R">R-OK</span></span>
-          <span class="dep-chip"><b>Julia Letlow</b> <span class="ps-R">R-LA</span></span>
-          <span class="dep-chip"><b>Harriet Hageman</b> <span class="ps-R">R-WY</span></span>
-          <span class="dep-chip"><b>Wesley Hunt</b> <span class="ps-R">R-TX</span></span>
-          <span class="dep-chip"><b>Ashley Hinson</b> <span class="ps-R">R-IA</span></span>
-          <span class="dep-chip"><b>Barry Moore</b> <span class="ps-R">R-AL</span></span>
-          <span class="dep-chip"><b>Mike Collins</b> <span class="ps-R">R-GA</span></span>
-          <span class="dep-chip"><b>Buddy Carter</b> <span class="ps-R">R-GA</span></span>
-          <span class="dep-chip"><b>Andy Barr</b> <span class="ps-R">R-KY</span></span>
+          <span class="dep-chip"><b>Kevin Hern</b> <span class="ps-R">R-OK</span> <span class="dep-date">Mar 11, 2026</span></span>
+          <span class="dep-chip"><b>Julia Letlow</b> <span class="ps-R">R-LA</span> <span class="dep-date">Jan 20, 2026</span></span>
+          <span class="dep-chip"><b>Harriet Hageman</b> <span class="ps-R">R-WY</span> <span class="dep-date">Dec 23, 2025</span></span>
+          <span class="dep-chip"><b>Jasmine Crockett</b> <span class="ps-D">D-TX</span> <span class="dep-date">Dec 8, 2025</span></span>
+          <span class="dep-chip"><b>Seth Moulton</b> <span class="ps-D">D-MA</span> <span class="dep-date">Oct 15, 2025</span></span>
+          <span class="dep-chip"><b>Wesley Hunt</b> <span class="ps-R">R-TX</span> <span class="dep-date">Oct 6, 2025</span></span>
+          <span class="dep-chip"><b>Ashley Hinson</b> <span class="ps-R">R-IA</span> <span class="dep-date">Sep 2, 2025</span></span>
+          <span class="dep-chip"><b>Barry Moore</b> <span class="ps-R">R-AL</span> <span class="dep-date">Aug 12, 2025</span></span>
+          <span class="dep-chip"><b>Mike Collins</b> <span class="ps-R">R-GA</span> <span class="dep-date">Jul 28, 2025</span></span>
+          <span class="dep-chip"><b>Buddy Carter</b> <span class="ps-R">R-GA</span> <span class="dep-date">May 8, 2025</span></span>
+          <span class="dep-chip"><b>Raja Krishnamoorthi</b> <span class="ps-D">D-IL</span> <span class="dep-date">May 7, 2025</span></span>
+          <span class="dep-chip"><b>Robin Kelly</b> <span class="ps-D">D-IL</span> <span class="dep-date">May 6, 2025</span></span>
+          <span class="dep-chip"><b>Angie Craig</b> <span class="ps-D">D-MN</span> <span class="dep-date">Apr 29, 2025</span></span>
+          <span class="dep-chip"><b>Andy Barr</b> <span class="ps-R">R-KY</span> <span class="dep-date">Apr 22, 2025</span></span>
+          <span class="dep-chip"><b>Haley Stevens</b> <span class="ps-D">D-MI</span> <span class="dep-date">Apr 22, 2025</span></span>
+          <span class="dep-chip"><b>Chris Pappas</b> <span class="ps-D">D-NH</span> <span class="dep-date">Apr 3, 2025</span></span>
         </div>
       </div>
       <div class="dep-group">
         <h4>House — Running for Governor <span style="text-transform:none;font-weight:400;color:var(--ink-faint)">(10)</span></h4>
         <div class="dep-names">
-          <span class="dep-chip"><b>David Schweikert</b> <span class="ps-R">R-AZ</span></span>
-          <span class="dep-chip"><b>Andy Biggs</b> <span class="ps-R">R-AZ</span></span>
-          <span class="dep-chip"><b>Tom Tiffany</b> <span class="ps-R">R-WI</span></span>
-          <span class="dep-chip"><b>Nancy Mace</b> <span class="ps-R">R-SC</span></span>
-          <span class="dep-chip"><b>Ralph Norman</b> <span class="ps-R">R-SC</span></span>
-          <span class="dep-chip"><b>Dusty Johnson</b> <span class="ps-R">R-SD</span></span>
-          <span class="dep-chip"><b>Randy Feenstra</b> <span class="ps-R">R-IA</span></span>
-          <span class="dep-chip"><b>John James</b> <span class="ps-R">R-MI</span></span>
-          <span class="dep-chip"><b>John Rose</b> <span class="ps-R">R-TN</span></span>
-          <span class="dep-chip"><b>Byron Donalds</b> <span class="ps-R">R-FL</span></span>
+          <span class="dep-chip"><b>David Schweikert</b> <span class="ps-R">R-AZ</span> <span class="dep-date">Sep 30, 2025</span></span>
+          <span class="dep-chip"><b>Tom Tiffany</b> <span class="ps-R">R-WI</span> <span class="dep-date">Sep 23, 2025</span></span>
+          <span class="dep-chip"><b>Nancy Mace</b> <span class="ps-R">R-SC</span> <span class="dep-date">Aug 4, 2025</span></span>
+          <span class="dep-chip"><b>Ralph Norman</b> <span class="ps-R">R-SC</span> <span class="dep-date">Jul 28, 2025</span></span>
+          <span class="dep-chip"><b>Dusty Johnson</b> <span class="ps-R">R-SD</span> <span class="dep-date">Jun 30, 2025</span></span>
+          <span class="dep-chip"><b>Randy Feenstra</b> <span class="ps-R">R-IA</span> <span class="dep-date">May 12, 2025</span></span>
+          <span class="dep-chip"><b>John James</b> <span class="ps-R">R-MI</span> <span class="dep-date">Apr 7, 2025</span></span>
+          <span class="dep-chip"><b>John Rose</b> <span class="ps-R">R-TN</span> <span class="dep-date">Mar 20, 2025</span></span>
+          <span class="dep-chip"><b>Byron Donalds</b> <span class="ps-R">R-FL</span> <span class="dep-date">Feb 25, 2025</span></span>
+          <span class="dep-chip"><b>Andy Biggs</b> <span class="ps-R">R-AZ</span> <span class="dep-date">Jan 25, 2025</span></span>
         </div>
       </div>
       <div class="dep-group">
         <h4>House — Running for Attorney General <span style="text-transform:none;font-weight:400;color:var(--ink-faint)">(1)</span></h4>
         <div class="dep-names">
-          <span class="dep-chip"><b>Chip Roy</b> <span class="ps-R">R-TX</span></span>
+          <span class="dep-chip"><b>Chip Roy</b> <span class="ps-R">R-TX</span> <span class="dep-date">Aug 21, 2025</span></span>
         </div>
       </div>
-      <div class="cv-note">Roster from Ballotpedia (as of early July; the count has since ticked toward 70). Separately, 15 members — three senators and twelve representatives — left office early via resignation or death during 2025–26 and aren't included above.</div>
+      <div class="cv-note">Announcement dates per Ballotpedia, Newsweek, and Wikipedia's 2026 election pages; one marked by month only is approximate, and a few members later shifted plans. Tony Gonzales (TX-23) also resigned early, in April 2026. Separately, 15 members left office early via resignation or death during 2025–26 and aren't counted above. These are decided departures — the next regular federal elections are November 2028.</div>
     </div>
 
     <!-- PAY -->
@@ -816,48 +941,48 @@ const data = {
       date: "Apr 30, 2026", num: "H.R. 7147", url: "https://www.congress.gov/bill/119th-congress/house-bill/7147" }
   ],
   fy27: [
-    { name: "Military Construction, VA", status: "senate", currentStage: 4, completed: 4,
-      action: "Passed the House 400–15 on May 15 — the first FY27 bill to clear the floor. Now awaiting Senate action.",
-      date: "May 15, 2026", num: "H.R. 8469", url: "https://www.congress.gov/bill/119th-congress/house-bill/8469" },
+    { name: "Military Construction, VA", status: "enacted", currentStage: 5, completed: 6,
+      action: "ENACTED full-year — folded into the March 19 stopgap and signed Dec. 12. House 344–74 (12/9), Senate 82–14 (12/11); VA/construction funding rises ~13%.",
+      date: "Dec 12, 2026", num: "FY27 · full-year law", url: "https://www.crfb.org/blogs/whats-house-december-continuing-resolution" },
+    { name: "Legislative Branch", status: "enacted", currentStage: 5, completed: 6,
+      action: "ENACTED full-year — carried in the same March 19 stopgap, signed Dec. 12. Funding rises ~15% (~$1B).",
+      date: "Dec 12, 2026", num: "FY27 · full-year law", url: "https://www.crfb.org/blogs/whats-house-december-continuing-resolution" },
     { name: "Agriculture, Rural Development, FDA", status: "senate", currentStage: 4, completed: 4,
-      action: "Passed the House 213–210 on June 4, nearly on party lines. Awaiting the Senate.",
+      action: "Passed the House 213–210 on June 4. Not taken up by the Senate; now running on the CR and likely to be rewritten by the new majority.",
       date: "Jun 4, 2026", num: "FY27 · House-passed", url: "https://clerk.house.gov/Votes/2026205" },
     { name: "National Security & State Dept.", status: "senate", currentStage: 4, completed: 4,
-      action: "Passed the House 217–209 on July 15. Awaiting the Senate.",
+      action: "Passed the House 217–209 on July 15. No Senate action; running on the CR through Mar. 19.",
       date: "Jul 15, 2026", num: "FY27 · House-passed", url: "https://clerk.house.gov/Votes/2026247" },
     { name: "Defense", status: "house", currentStage: 3, completed: 3,
-      action: "Approved by the full committee June 24 (34–27). Awaiting a House floor vote.",
-      date: "Jun 24, 2026", num: "FY27 House", url: "https://appropriations.house.gov/news/press-releases/committee-approves-fy27-defense-appropriations-act" },
+      action: "Cleared the 119th House committee June 24 (34–27). Never reached the floor; funded by the CR through Mar. 19.",
+      date: "Jun 24, 2026", num: "FY27 · on the CR", url: "https://appropriations.house.gov/news/press-releases/committee-approves-fy27-defense-appropriations-act" },
     { name: "Homeland Security", status: "house", currentStage: 3, completed: 3,
-      action: "Approved by the full committee June 11 (34–27). Awaiting a House floor vote.",
-      date: "Jun 11, 2026", num: "FY27 House", url: "https://appropriations.house.gov/news/press-releases/committee-approves-fy27-homeland-security-appropriations-act" },
+      action: "Cleared the 119th House committee June 11 (34–27). Funded by the CR through Mar. 19; ICE and border funds routed to reconciliation.",
+      date: "Jun 11, 2026", num: "FY27 · on the CR", url: "https://appropriations.house.gov/news/press-releases/committee-approves-fy27-homeland-security-appropriations-act" },
     { name: "Labor, HHS, Education", status: "house", currentStage: 3, completed: 3,
-      action: "Approved by the full committee June 9 (34–28). Awaiting a House floor vote.",
-      date: "Jun 9, 2026", num: "FY27 House", url: "https://appropriations.house.gov/news/press-releases/committee-approves-fy27-labor-health-and-human-services-and-education" },
+      action: "Cleared the 119th House committee June 9 (34–28). Funded by the CR through Mar. 19.",
+      date: "Jun 9, 2026", num: "FY27 · on the CR", url: "https://appropriations.house.gov/news/press-releases/committee-approves-fy27-labor-health-and-human-services-and-education" },
     { name: "Interior & Environment", status: "house", currentStage: 3, completed: 3,
-      action: "Approved by the full committee June 3 (35–27). Awaiting a House floor vote.",
-      date: "Jun 3, 2026", num: "FY27 House", url: "https://appropriations.house.gov/news/press-releases/committee-approves-fy27-interior-and-environment-appropriations-act" },
+      action: "Cleared the 119th House committee June 3 (35–27). Funded by the CR through Mar. 19.",
+      date: "Jun 3, 2026", num: "FY27 · on the CR", url: "https://appropriations.house.gov/news/press-releases/committee-approves-fy27-interior-and-environment-appropriations-act" },
     { name: "Transportation & HUD", status: "house", currentStage: 3, completed: 3,
-      action: "Approved by the full committee June 3 (34–27) on a party-line vote. Awaiting a House floor vote.",
-      date: "Jun 3, 2026", num: "FY27 House", url: "https://appropriations.house.gov/news/press-releases/committee-approves-fy27-transportation-housing-and-urban-development" },
+      action: "Cleared the 119th House committee June 3 (34–27), party-line. Funded by the CR through Mar. 19.",
+      date: "Jun 3, 2026", num: "FY27 · on the CR", url: "https://appropriations.house.gov/news/press-releases/committee-approves-fy27-transportation-housing-and-urban-development" },
     { name: "Energy & Water Development", status: "house", currentStage: 3, completed: 3,
-      action: "Approved by the full committee May 20 (34–25). Awaiting a House floor vote.",
-      date: "May 20, 2026", num: "FY27 House", url: "https://appropriations.house.gov/news/press-releases/committee-approves-fy27-energy-and-water-development-appropriations-act" },
-    { name: "Legislative Branch", status: "house", currentStage: 3, completed: 3,
-      action: "Approved by the full committee May 20 (34–28). Awaiting a House floor vote.",
-      date: "May 20, 2026", num: "FY27 House", url: "https://appropriations.house.gov/news/press-releases/committee-approves-fy27-legislative-branch-appropriations-act" },
+      action: "Cleared the 119th House committee May 20 (34–25). Funded by the CR through Mar. 19.",
+      date: "May 20, 2026", num: "FY27 · on the CR", url: "https://appropriations.house.gov/news/press-releases/committee-approves-fy27-energy-and-water-development-appropriations-act" },
     { name: "Commerce, Justice, Science", status: "house", currentStage: 3, completed: 3,
-      action: "Approved by the full committee May 13 (32–28). Awaiting a House floor vote.",
-      date: "May 13, 2026", num: "FY27 House", url: "https://appropriations.house.gov/news/press-releases/committee-approves-fy27-commerce-justice-science-and-related-agencies" },
+      action: "Cleared the 119th House committee May 13 (32–28). Funded by the CR through Mar. 19.",
+      date: "May 13, 2026", num: "FY27 · on the CR", url: "https://appropriations.house.gov/news/press-releases/committee-approves-fy27-commerce-justice-science-and-related-agencies" },
     { name: "Financial Services & Gen. Gov't", status: "house", currentStage: 3, completed: 3,
-      action: "Approved by the full committee April 22 (34–28). Awaiting a House floor vote.",
-      date: "Apr 22, 2026", num: "FY27 House", url: "https://appropriations.house.gov/news/press-releases/committee-approves-fy27-financial-services-and-general-government" }
+      action: "Cleared the 119th House committee April 22 (34–28). Funded by the CR through Mar. 19.",
+      date: "Apr 22, 2026", num: "FY27 · on the CR", url: "https://appropriations.house.gov/news/press-releases/committee-approves-fy27-financial-services-and-general-government" }
   ]
 };
 
 const senateNotes = {
   fy26: "FY26 is a closed cycle — all twelve bills are law. But none arrived on time: funding ran through two shutdowns (43 days in fall 2025, 76 days at DHS into spring 2026), continuing resolutions, and minibus packages rather than twelve standalone bills.",
-  fy27: "SENATE STATUS — As of late July, the Senate has still not marked up a single FY27 bill. Talks stalled over top-line levels; Republicans are weighing releasing bills without bipartisan buy-in, and the committee is set to miss its goal of clearing all twelve before the August recess. Every stage shown below is House-side."
+  fy27: "WHERE THINGS STAND — Two bills (MilCon-VA, Legislative Branch) are now full-year law, enacted inside the Dec. 12 stopgap. The other ten run on a continuing resolution through March 19, 2027. The Senate never took up the House's bills — and since November flipped both chambers to the Democrats (new Congress seated Jan. 3), those ten will largely be rewritten by the new majority before the March deadline."
 };
 
 function renderSummary(fy) {
@@ -876,10 +1001,10 @@ function renderSummary(fy) {
     ];
   } else {
     cells = [
-      { num: passedHouse, lbl: 'Passed House' },
-      { num: thruCmte, lbl: 'Thru Committee' },
-      { num: 0, lbl: 'Senate Acted' },
-      { num: 0, lbl: 'Enacted' }
+      { num: enacted, lbl: 'Enacted Full-Year' },
+      { num: 12 - enacted, lbl: 'Running on CR' },
+      { num: passedHouse, lbl: 'Passed House Only' },
+      { num: '3/19', lbl: 'Funded Through' }
     ];
   }
   document.getElementById('summary-strip').innerHTML = cells.map(c =>
@@ -935,9 +1060,9 @@ function renderLegend(fy) {
       <span><span class="legend-dot" style="background:${lateFill[4]}"></span>180+ days</span>`;
   } else {
     el.innerHTML = `
+      <span><span class="legend-dot" style="background:var(--status-enacted)"></span>Enacted</span>
       <span><span class="legend-dot" style="background:var(--status-senate)"></span>Passed House</span>
-      <span><span class="legend-dot" style="background:var(--status-house)"></span>Awaiting House Floor</span>
-      <span><span class="legend-dot" style="background:var(--status-enacted)"></span>Enacted</span>`;
+      <span><span class="legend-dot" style="background:var(--status-house)"></span>On the CR</span>`;
   }
 }
 
@@ -974,21 +1099,21 @@ function renderLateness(fy) {
       </div>
       <p class="ladder-foot-note">Not one of the twelve bills was signed before the fiscal year began. The shortest delay was 42 days; the longest — Homeland Security — ran 211 days, roughly seven months past the deadline, the product of a 76-day partial shutdown.</p>`;
   } else {
-    title.textContent = 'The Countdown to FY27';
-    sub.textContent = 'No FY27 bill has cleared the Senate';
-    const days = daysUntil('2026-10-01');
-    const passedHouse = data.fy27.filter(b => b.status === 'senate').length;
-    const thruCmte = data.fy27.filter(b => b.currentStage >= 2).length;
+    title.textContent = 'The Countdown to March 19';
+    sub.textContent = 'When the stopgap runs out';
+    const days = daysUntil('2027-03-19');
+    const enacted = data.fy27.filter(b => b.status === 'enacted').length;
+    const passedHouse = data.fy27.filter(b => b.status === 'senate' || b.status === 'enacted').length;
     content.innerHTML = `
       <div class="fy27-count">
         <div class="big">${days}</div>
-        <div class="big-lbl">Days Until the October 1, 2026 Deadline</div>
+        <div class="big-lbl">Days Until the March 19, 2027 Funding Cliff</div>
         <div class="fy27-stats">
-          <div class="fy27-stat"><div class="n">${passedHouse} / 12</div><div class="l">Passed House</div></div>
-          <div class="fy27-stat"><div class="n">${thruCmte} / 12</div><div class="l">Through House Cmte.</div></div>
-          <div class="fy27-stat"><div class="n">0 / 12</div><div class="l">Senate Acted</div></div>
+          <div class="fy27-stat"><div class="n">${enacted} / 12</div><div class="l">Enacted Full-Year</div></div>
+          <div class="fy27-stat"><div class="n">${passedHouse} / 12</div><div class="l">Cleared the House</div></div>
+          <div class="fy27-stat"><div class="n">10 / 12</div><div class="l">On the Stopgap</div></div>
         </div>
-        <p class="fy27-compare">The House has passed three bills and, on July 21, a stopgap CR through Dec. 4 — but the Senate hasn't marked up a single bill. A funding bridge past the election, with the real fight deferred to December, is the likeliest path. Since FY1997, Congress has finished all twelve on time exactly zero times.</p>
+        <p class="fy27-compare">Two bills are full-year law; the other ten run on a stopgap to March 19. The twist: November flipped both chambers to the Democrats, so the new majority — sworn in Jan. 3 — inherits the unfinished ten and will write its own versions against a Republican White House. Divided government, five months of runway.</p>
       </div>`;
   }
 }
@@ -1020,13 +1145,10 @@ function setTab(tab) {
 
 // ---------- DEADLINES ----------
 const deadlines = [
-  { date: '2026-09-30', label: 'FY26 Ends — FY27 Funding Required', critical: true },
-  { date: '2026-09-30', label: 'Surface Transportation Authorization Expires', critical: false },
-  { date: '2026-09-30', label: 'Farm Bill Provisions Expire', critical: false },
-  { date: '2026-09-30', label: 'Export-Import Bank Authorization Expires', critical: false },
-  { date: '2026-09-30', label: 'VA Health Care Extenders Expire', critical: false },
-  { date: '2026-12-04', label: 'FY27 Stopgap (CR) Expires — if enacted', critical: true },
-  { date: '2026-12-31', label: 'Medicare Physician Payment Increase Expires', critical: false },
+  { date: '2027-01-03', label: '120th Congress Sworn In — Democratic Majorities', critical: true },
+  { date: '2027-03-19', label: 'FY27 Stopgap (CR) Expires — 10 Bills Unfunded', critical: true },
+  { date: '2027-03-31', label: 'CR Health Extensions Expire (Health Centers, Diabetes)', critical: false },
+  { date: '2027-03-31', label: 'Highway Authorization Expires', critical: false },
   { date: '2027-06-15', label: 'Debt Ceiling Reached (CRFB est.)', critical: true },
   { date: '2027-09-30', label: 'FY27 Ends — FY28 Funding Required', critical: true }
 ];
@@ -1066,16 +1188,14 @@ document.getElementById('updated-stamp').textContent =
 
 // ---------- SCENARIO TRACKER ----------
 const scenarios = [
-  { label: 'Clean CR past the election', color: 'var(--status-house)', prob: 68,
-    rationale: 'The House already passed a stopgap through Dec. 4 (220–205 on July 21). If the Senate follows, funding bridges past the election and the real fight moves to the December lame duck. The default midterm-year move.' },
-  { label: 'Laddered / partial CR', color: 'var(--status-committee)', prob: 13,
-    rationale: 'A few of the House-passed bills (MilCon-VA, Agriculture, National Security-State) get enacted; the rest ride a CR with staggered dates. A tell that leadership has given up on finishing on time.' },
-  { label: 'Brief shutdown, then CR', color: 'var(--status-senate)', prob: 10,
-    rationale: 'The Senate stalls or amends the CR, talks slip past midnight Sept 30, and a short lapse forces a deal. Painful but survivable this close to an election.' },
-  { label: 'Extended shutdown (> 1 week)', color: '#a3302d', prob: 6,
-    rationale: 'A genuine standoff with no quick offramp — the ACA-subsidy fight that drove the FY26 shutdowns could reignite. Less likely right before voters decide, but not off the table.' },
-  { label: 'Complete budget, on time', color: 'var(--status-enacted)', prob: 3,
-    rationale: 'All twelve bills (or a full-year omnibus) signed before Oct 1. Would be the first time since FY1997 — and the Senate has not passed a single bill, so this is now a long shot.' }
+  { label: 'Another stopgap CR', color: 'var(--status-house)', prob: 42,
+    rationale: 'The new Democratic majorities need time to write their own bills after taking over Jan. 3. The path of least resistance is another short-term CR to buy weeks or months — the move that has ended most recent standoffs.' },
+  { label: 'Negotiated full-year omnibus', color: 'var(--status-committee)', prob: 24,
+    rationale: 'Democratic House and Senate strike a bipartisan deal with the Republican White House to fund the remaining ten bills for the rest of FY27. Divided government makes this harder, but a deal clears the decks before FY28 season.' },
+  { label: 'Brief shutdown, then deal', color: 'var(--status-senate)', prob: 18,
+    rationale: 'A new majority and a Republican President test each other over top-lines or policy riders; talks slip past March 19 and a short lapse forces terms. First real leverage fight of divided government.' },
+  { label: 'Extended shutdown (> 1 week)', color: '#a3302d', prob: 16,
+    rationale: 'A genuine standoff with no quick offramp. Divided government, fresh off a wave election with both sides claiming a mandate, raises the odds of a long impasse — and recent shutdowns have set records.' }
 ];
 
 function renderScenarios() {
